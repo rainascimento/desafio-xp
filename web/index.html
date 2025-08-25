@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Store API – Frontend</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50">
+  <header class="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <h1 class="text-xl font-semibold">My Store API – Console</h1>
+      <div class="flex items-center gap-3">
+        <input id="baseUrl" class="border rounded-xl px-3 py-2 w-64" placeholder="http://localhost:3000" />
+        <button id="saveBaseUrl" class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-blue-600 text-white hover:opacity-90">Conectar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <nav class="flex gap-2 flex-wrap">
+      <button data-tab="clientes" class="px-3 py-2 rounded-xl border bg-blue-50 text-blue-700 border-blue-300" onclick="switchTab('clientes')">Clientes</button>
+      <button data-tab="produtos" class="px-3 py-2 rounded-xl border" onclick="switchTab('produtos')">Produtos</button>
+      <button data-tab="pedidos" class="px-3 py-2 rounded-xl border" onclick="switchTab('pedidos')">Pedidos</button>
+      <button data-tab="itens" class="px-3 py-2 rounded-xl border" onclick="switchTab('itens')">Itens do Pedido</button>
+    </nav>
+
+    <section id="tab-clientes" class="space-y-4">
+      <div class="bg-white rounded-2xl shadow p-4">
+        <h2 class="text-lg font-semibold mb-3">Criar/Atualizar Cliente</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm text-gray-600">Nome</label>
+            <input id="cliNome" class="border rounded-xl px-3 py-2 w-full" placeholder="Ana Silva" />
+          </div>
+          <div>
+            <label class="text-sm text-gray-600">Email</label>
+            <input id="cliEmail" class="border rounded-xl px-3 py-2 w-full" placeholder="ana@example.com" />
+          </div>
+        </div>
+        <div class="flex gap-2 mt-3">
+          <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-blue-600 text-white hover:opacity-90" onclick="createCliente()">Criar</button>
+          <input id="cliIdUp" class="border rounded-xl px-3 py-2 w-40" placeholder="ID p/ atualizar" />
+          <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="updateCliente()">Atualizar</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow p-4">
+        <div class="flex items-end justify-between gap-3 flex-wrap">
+          <h2 class="text-lg font-semibold">Listar/Buscar</h2>
+          <div class="flex gap-2 items-center">
+            <input id="cliSearch" class="border rounded-xl px-3 py-2" placeholder="Buscar por nome" />
+            <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="searchClientes()">Buscar</button>
+            <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="listClientes()">Find All</button>
+            <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="countClientes()">Contagem</button>
+          </div>
+        </div>
+        <div class="overflow-auto mt-3">
+          <table class="min-w-full text-sm">
+            <thead class="text-left text-gray-500">
+              <tr>
+                <th class="p-2">ID</th>
+                <th class="p-2">Nome</th>
+                <th class="p-2">Email</th>
+                <th class="p-2">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="cliTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-produtos" class="space-y-4 hidden">
+      <div class="bg-white rounded-2xl shadow p-4">
+        <h2 class="text-lg font-semibold mb-3">Criar/Atualizar Produto</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label class="text-sm text-gray-600">SKU</label>
+            <input id="proSku" class="border rounded-xl px-3 py-2 w-full" placeholder="SKU-001" />
+          </div>
+          <div>
+            <label class="text-sm text-gray-600">Nome</label>
+            <input id="proNome" class="border rounded-xl px-3 py-2 w-full" placeholder="Camisa Branca" />
+          </div>
+          <div>
+            <label class="text-sm text-gray-600">Preço</label>
+            <input id="proPreco" type="number" step="0.01" class="border rounded-xl px-3 py-2 w-full" placeholder="79.90" />
+          </div>
+        </div>
+        <div class="flex gap-2 mt-3">
+          <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-blue-600 text-white hover:opacity-90" onclick="createProduto()">Criar</button>
+          <input id="proIdUp" class="border rounded-xl px-3 py-2 w-40" placeholder="ID p/ atualizar" />
+          <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="updateProduto()">Atualizar</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow p-4">
+        <div class="flex items-end justify-between gap-3 flex-wrap">
+          <h2 class="text-lg font-semibold">Listar/Buscar</h2>
+          <div class="flex gap-2 items-center">
+            <input id="proSearch" class="border rounded-xl px-3 py-2" placeholder="Buscar por nome" />
+            <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="searchProdutos()">Buscar</button>
+            <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="listProdutos()">Find All</button>
+            <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="countProdutos()">Contagem</button>
+          </div>
+        </div>
+        <div class="overflow-auto mt-3">
+          <table class="min-w-full text-sm">
+            <thead class="text-left text-gray-500">
+              <tr>
+                <th class="p-2">ID</th>
+                <th class="p-2">SKU</th>
+                <th class="p-2">Nome</th>
+                <th class="p-2">Preço</th>
+                <th class="p-2">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="proTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-pedidos" class="space-y-4 hidden">
+      <div class="bg-white rounded-2xl shadow p-4">
+        <h2 class="text-lg font-semibold mb-3">Criar/Atualizar Pedido</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm text-gray-600">ID do Cliente</label>
+            <input id="pedCliente" class="border rounded-xl px-3 py-2 w-full" placeholder="1" />
+          </div>
+          <div>
+            <label class="text-sm text-gray-600">ID do Pedido p/ atualizar</label>
+            <input id="pedIdUp" class="border rounded-xl px-3 py-2 w-full" placeholder="1" />
+          </div>
+        </div>
+        <div class="flex gap-2 mt-3">
+          <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-blue-600 text-white hover:opacity-90" onclick="createPedido()">Criar Pedido</button>
+          <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="updatePedido()">Atualizar Pedido</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow p-4">
+        <div class="flex items-end justify-between gap-3 flex-wrap">
+          <h2 class="text-lg font-semibold">Listar/Buscar</h2>
+          <div class="flex gap-2 items-center">
+            <input id="pedSearch" class="border rounded-xl px-3 py-2" placeholder="Buscar por nome do cliente" />
+            <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="searchPedidos()">Buscar</button>
+            <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="listPedidos()">Find All</button>
+            <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="countPedidos()">Contagem</button>
+          </div>
+        </div>
+        <div class="overflow-auto mt-3">
+          <table class="min-w-full text-sm">
+            <thead class="text-left text-gray-500">
+              <tr>
+                <th class="p-2">ID</th>
+                <th class="p-2">Cliente</th>
+                <th class="p-2">Criado em</th>
+                <th class="p-2">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="pedTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow p-4">
+        <h3 class="text-md font-semibold mb-2">Itens do Pedido (adicionar/remover)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="itPedId" class="border rounded-xl px-3 py-2 w-full" placeholder="ID Pedido" />
+          <input id="itProdId" class="border rounded-xl px-3 py-2 w-full" placeholder="ID Produto" />
+          <input id="itQtd" class="border rounded-xl px-3 py-2 w-full" type="number" placeholder="Quantidade" />
+          <input id="itPreco" class="border rounded-xl px-3 py-2 w-full" type="number" step="0.01" placeholder="Preço unitário" />
+          <input id="itDesc" class="border rounded-xl px-3 py-2 w-full" type="number" step="0.01" placeholder="Desconto (opcional)" />
+        </div>
+        <div class="flex gap-2 mt-3">
+          <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-blue-600 text-white hover:opacity-90" onclick="createItem()">Adicionar Item</button>
+          <input id="itIdDel" class="border rounded-xl px-3 py-2 w-40" placeholder="ID Item p/ deletar" />
+          <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-rose-600 text-white hover:opacity-90" onclick="deleteItem()">Excluir Item</button>
+        </div>
+        <div class="mt-4">
+          <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="verItensDoPedido()">Ver Itens do Pedido</button>
+          <div id="itList" class="text-sm mt-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-itens" class="space-y-4 hidden">
+      <div class="bg-white rounded-2xl shadow p-4">
+        <div class="flex items-end justify-between gap-3 flex-wrap">
+          <h2 class="text-lg font-semibold">Itens do Pedido</h2>
+          <div class="flex gap-2 items-center">
+            <input id="itSearch" class="border rounded-xl px-3 py-2" placeholder="Buscar por nome do produto" />
+            <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="searchItens()">Buscar</button>
+            <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="listItens()">Find All</button>
+            <button class="px-3 py-2 rounded-xl shadow text-sm font-medium bg-gray-200 hover:opacity-90" onclick="countItens()">Contagem</button>
+          </div>
+        </div>
+        <div class="overflow-auto mt-3">
+          <table class="min-w-full text-sm">
+            <thead class="text-left text-gray-500">
+              <tr>
+                <th class="p-2">ID Item</th>
+                <th class="p-2">Pedido</th>
+                <th class="p-2">Produto</th>
+                <th class="p-2">Qtd</th>
+                <th class="p-2">Preço</th>
+                <th class="p-2">Desconto</th>
+                <th class="p-2">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="itTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow p-4">
+      <h2 class="text-lg font-semibold">Console</h2>
+      <pre id="console" class="bg-gray-900 text-gray-100 p-3 rounded-xl overflow-auto text-xs max-h-64"></pre>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
